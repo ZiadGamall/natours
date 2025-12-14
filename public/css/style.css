@@ -1325,3 +1325,16 @@ body {
   -webkit-transform: translateY(-2px);
   transform: translateY(-2px);
 }
+
+.flex_contianer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#forgot_password {
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: #444;
+  text-shadow: none;
+}
