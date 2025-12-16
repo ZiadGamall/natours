@@ -15,7 +15,7 @@ export const signup = async (data) => {
         location.assign("/");
       }, 1500);
     } else {
-      console.log("SUCCESS BLOCK DID NOT TRIGGER");
+      console.log("Something went wrong, please try again later!");
     }
   } catch (err) {
     console.log("AXIOS ERROR:", err);
