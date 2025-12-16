@@ -5,6 +5,8 @@ import { login, logout } from "./login";
 import { updateSettings } from "./updateSettings";
 import { bookTour } from "./stripe";
 import { signup } from "./signup";
+import { forgotPassword } from "./forgotPassword";
+import { resetPassword } from "./resetPassword";
 
 // DOM ELEMENTS
 const mapBox = document.getElementById("map");
@@ -16,6 +18,8 @@ const bookBtn = document.getElementById("book-tour");
 const signupForm = document.querySelector(".form--signup");
 const photoInput = document.getElementById("photo");
 const photoPreview = document.getElementById("photo_preview");
+const forgotPasswordForm = document.querySelector(".form--forgot_password");
+const resetPasswordForm = document.querySelector(".form--reset_your_password");
 
 // DELEGATION
 if (mapBox) {
@@ -52,6 +56,30 @@ if (photoInput) {
     const imgURL = URL.createObjectURL(file);
 
     photoPreview.src = imgURL;
+  });
+}
+
+if (forgotPasswordForm) {
+  forgotPasswordForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    // console.log(email);
+    forgotPassword(email);
+  });
+}
+
+if (resetPasswordForm) {
+  const token = window.location.pathname.split("/")[2];
+
+  if (token) window.history.replaceState({}, document.title, "/resetPassword");
+
+  resetPasswordForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const password = document.getElementById("password").value;
+    const passwordConfirm = document.getElementById("password-confirm").value;
+
+    console.log(password, "\n", passwordConfirm, "\n", token, "\n");
+    resetPassword(token, password, passwordConfirm);
   });
 }
 

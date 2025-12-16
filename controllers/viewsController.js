@@ -95,3 +95,16 @@ exports.getSignupForm = (req, res) => {
     title: "Create a new account",
   });
 };
+
+exports.getForgotPasswordForm = (req, res) => {
+  res.status(200).render("forgotPassword", {
+    title: "Forgot Password",
+  });
+};
+
+exports.getResetPasswordForm = (req, res) => {
+  res.status(200).render("createNewPassword", {
+    title: "Reset Your Password",
+    token: req.params.token,
+  });
+};
